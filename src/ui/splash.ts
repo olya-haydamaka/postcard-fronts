@@ -23,10 +23,13 @@ export function splashProgress(done: number, total: number): void {
   bar.style.width = `${(done / total) * 100}%`;
 }
 
-/** Fades the splash out once the fonts are in and the page under it has painted, then removes it. */
-export async function hideSplash(): Promise<void> {
+/**
+ * Fades the splash out once the fonts are in and the page under it has painted, then removes it. True for the call that
+ * did: after a stall it went earlier, and the viewer may be at work by now.
+ */
+export async function hideSplash(): Promise<boolean> {
   const el = document.getElementById('splash');
-  if (!el || hiding) return;
+  if (!el || hiding) return false;
   hiding = true;
   clearTimeout(watchdog);
   await Promise.race([document.fonts.ready, wait(FONTS_MAX_MS)]);
@@ -40,4 +43,5 @@ export async function hideSplash(): Promise<void> {
   });
   // Reduced motion, or a transition that never ends: it goes all the same.
   setTimeout(remove, 800);
+  return true;
 }

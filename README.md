@@ -69,6 +69,9 @@ The interface comes in the seven languages of [haydamaka.com](https://haydamaka.
 English, Polish, German, Japanese, Spanish and French. The panel's sections fold: Picture, Resolution and Export
 start open. The browser remembers the language and which sections you open or close.
 
+**What's new**, beside the language menu, tells what changed for you, release by release. After an update with news it
+opens by itself, if you have used the tool before in this browser, and it stays away once you close it.
+
 ### Known limits
 
 - Output is RGB with no embedded colour profile (read as sRGB). If the studio needs CMYK, convert in Photoshop with
@@ -129,6 +132,10 @@ npm run build        # dist/
   longest main-thread tasks (opt-in; slow and memory-hungry).
 - **Changelog:** every commit adds an entry to [`changelog/`](changelog/README.md), `NNN-YYYY-MM-DD-slug.md`, saying
   what changed and why, and bumps the version in `package.json`.
+- **Release notes:** a change that the people who use the tool will notice, or have to act on, also gets a short note in
+  [`src/news/notes.json`](src/news/notes.json), in every language. The tool shows it under **What's new**, and CI
+  publishes the English text as a [GitHub release](https://github.com/olya-haydamaka/postcard-fronts/releases) after
+  the deploy. [`changelog/README.md`](changelog/README.md) has the rules.
 
 ### Layout
 
@@ -141,9 +148,10 @@ src/geometry/    auto-fit, manual placement, snapping, stage scale, the editor's
 src/render/      front, cropped-preview ghost, overlays (and their casings), back (option G), the drawn sample
 src/io/          decoding (TIFF in a worker), title + number from file names, TIFF encoder, download
 src/i18n/        en.ts (the typed source) + uk, pl, de, ja, es, fr; the compiler enforces key parity
+src/news/        the release notes in every language, and which of them are new to a viewer (pure, unit-tested)
 src/state/       the cards and settings; saved.ts keeps the work in IndexedDB
-src/ui/          card list, stage and its zoom, panel and its folding sections, the picture editor, actions
-                 (load/restore/edit/export), autosave, global bindings
+src/ui/          card list, stage and its zoom, panel and its folding sections, the picture editor, the release notes,
+                 actions (load/restore/edit/export), autosave, global bindings
 docs/spec.md     the design specification this implements (placeholder titles), docs/prototype/ its prototypes
 changelog/       one entry per commit: what changed and why
 ```
@@ -174,6 +182,13 @@ Cloudflare Worker on a custom domain ([`wrangler.jsonc`](wrangler.jsonc)); secur
 [CI](.github/workflows/ci.yml) runs the checks and the end-to-end tests on every push and pull request. It deploys
 the tested build only from `main`, when the pushed head commit's message contains `[deploy]`, or from the
 "Run workflow" button.
+
+After a deploy, the `release-notes` job runs [`scripts/release-notes.mjs`](scripts/release-notes.mjs). It publishes each
+release note that has no GitHub release yet, tagged on the commit that brought its version. It is the only job that may
+write to the repository, and no npm package runs in it. `node scripts/release-notes.mjs --dry-run` shows what it would
+publish. GitHub never lets a workflow tag a commit whose workflow files differ from the ones on `main`: the job then
+fails for that note and says so. Run the script once with a token of your own that has the `workflow` scope:
+`GITHUB_TOKEN=… node scripts/release-notes.mjs`.
 
 One-time setup (Cloudflare dashboard, then GitHub):
 

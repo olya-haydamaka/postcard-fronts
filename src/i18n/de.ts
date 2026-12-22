@@ -121,4 +121,7 @@ export const de: Dict = {
   stepMoved: 'Ausbesserung verschoben',
   stepCleared: 'Alle Änderungen entfernt',
   stepTip: 'Das Bild bei diesem Schritt zeigen',
+  news: 'Neuigkeiten',
+  newsOk: 'Verstanden',
+  newsClose: 'Schließen',
 };

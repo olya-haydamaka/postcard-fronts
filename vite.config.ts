@@ -15,5 +15,8 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    // Some tests compute for seconds, and on a busy computer several times longer. None is about speed.
+    testTimeout: 30_000,
+    hookTimeout: 30_000,
   },
 });

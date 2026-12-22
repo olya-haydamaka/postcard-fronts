@@ -19,7 +19,8 @@ const proto = evalPrototype<{ en: Table; uk: Table }>(
  * header links to the source code (changelog/003). An empty list says where the cards come from (the handoff's
  * copy, not in its prototype), and the panel's hint shows only while there are no cards, so it speaks of pictures,
  * not of "this slot" (changelog/007). The tool's Ukrainian name is «Листівки», as on the organisation's site
- * (changelog/008). The picture editor is not in the prototype at all (changelog/011).
+ * (changelog/008). The picture editor (changelog/011) and the release notes (changelog/012) are not in the prototype
+ * at all.
  */
 const EDITOR = [
   'brushHow',
@@ -53,6 +54,9 @@ const ADDED = [
   'clearAll',
   'confirmClear',
   'listEmpty',
+  'news',
+  'newsClose',
+  'newsOk',
   'notSaved',
   'restored',
   'restoring',

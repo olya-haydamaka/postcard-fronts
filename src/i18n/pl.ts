@@ -120,4 +120,7 @@ export const pl: Dict = {
   stepMoved: 'Łatka przesunięta',
   stepCleared: 'Wszystkie poprawki usunięte',
   stepTip: 'Pokaż obraz na tym etapie',
+  news: 'Co nowego',
+  newsOk: 'Rozumiem',
+  newsClose: 'Zamknij',
 };

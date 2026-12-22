@@ -120,4 +120,7 @@ export const uk: Dict = {
   stepMoved: 'Латку пересунуто',
   stepCleared: 'Усі правки прибрано',
   stepTip: 'Показати картину на цьому кроці',
+  news: 'Що нового',
+  newsOk: 'Зрозуміло',
+  newsClose: 'Закрити',
 };

@@ -3,6 +3,7 @@ import { LANG_NAMES, setLang } from '../i18n';
 import { busy, curIndex, layout, S, type Slot } from '../state/store';
 import { hasUnsaved, saveNow } from './autosave';
 import { byId } from './dom';
+import { closeNews, newsOpen } from './news';
 import { renderStage } from './stage';
 
 export interface GlobalHandlers {
@@ -40,12 +41,15 @@ export function bindGlobal(h: GlobalHandlers): void {
   addEventListener('drop', (e) => {
     e.preventDefault();
     document.body.classList.remove('dragging');
-    if (e.dataTransfer?.files && !busy.editing) h.addFiles(e.dataTransfer.files);
+    if (!e.dataTransfer?.files.length || busy.editing) return;
+    // The release notes may have opened by themselves over a page someone came to with pictures in hand.
+    closeNews();
+    h.addFiles(e.dataTransfer.files);
   });
 
   addEventListener('keydown', (e) => {
     const tag = (e.target as HTMLElement | null)?.tagName;
-    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || busy.editing) return;
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || busy.editing || newsOpen()) return;
     // Leave browser shortcuts (Ctrl/Cmd + −/+ zoom and the like) to the browser.
     if (e.ctrlKey || e.metaKey) return;
     if (e.key === 'PageDown') {

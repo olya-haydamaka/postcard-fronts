@@ -19,6 +19,7 @@ import {
 import { byId } from './ui/dom';
 import { bindEditor } from './ui/editor';
 import { bindGlobal } from './ui/global';
+import { bindNews, newsAtStart, showNews } from './ui/news';
 import { bindPanel, renderPanel } from './ui/panel';
 import { bindSections } from './ui/sections';
 import { bindList, renderThumb } from './ui/slot-list';
@@ -46,6 +47,9 @@ async function loadCanvasFonts(): Promise<void> {
 }
 
 function boot(): void {
+  // First of all: it looks at what the browser has stored, before the page stores anything itself.
+  const news = newsAtStart();
+
   // Everything is bound before anything is awaited, so a file picked right away is never lost.
   const f = preset.format;
   const px = outputPx(f);
@@ -64,6 +68,7 @@ function boot(): void {
     exportOne: () => void exportCurrent(),
   });
   bindEditor();
+  bindNews();
   bindGlobal({
     addFiles: (files) => void addFiles(files),
     exportAll: () => void exportAll(),
@@ -81,7 +86,12 @@ function boot(): void {
   renderStage();
   renderPanel();
   // The splash covers the page until the saved work is back and the back's fonts are in.
-  void Promise.allSettled([restoreWork(splashProgress), loadCanvasFonts()]).then(hideSplash);
+  void Promise.allSettled([restoreWork(splashProgress), loadCanvasFonts()])
+    .then(hideSplash)
+    .then((shown) => {
+      // As the page appears, so nothing gets clicked in between.
+      if (shown && news.length) showNews(news);
+    });
 }
 
 boot();

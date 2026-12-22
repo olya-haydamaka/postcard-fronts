@@ -1,0 +1,147 @@
+[
+  {
+    "version": "26.12.0",
+    "date": "2026-12-22",
+    "uk": {
+      "title": "Редактор картин",
+      "text": [
+        "Якщо край листівки розрізає підпис, тепер його можна закрити чистим шматком цієї ж картини. Кожну правку можна скасувати, а ваш файл не змінюється.",
+        "Кнопка «Редагувати картину» — у розділі «Картина»."
+      ]
+    },
+    "en": {
+      "title": "Picture editor",
+      "text": [
+        "If the card's edge cuts through a signature, you can now cover it with clean paint from the same picture. Every edit can be undone, and your file stays as it is.",
+        "The button is “Edit picture”, under “Picture”."
+      ]
+    },
+    "pl": {
+      "title": "Edytor obrazów",
+      "text": [
+        "Jeśli krawędź pocztówki przecina podpis, możesz go teraz zakryć czystym fragmentem tego samego obrazu. Każdą poprawkę można cofnąć, a Twój plik się nie zmienia.",
+        "Przycisk „Edytuj obraz” znajdziesz w sekcji „Obraz”."
+      ]
+    },
+    "de": {
+      "title": "Bildeditor",
+      "text": [
+        "Schneidet der Kartenrand durch die Signatur, kannst du sie jetzt mit einer sauberen Stelle aus demselben Bild überdecken. Jede Änderung lässt sich rückgängig machen, und deine Datei bleibt, wie sie ist.",
+        "„Bild bearbeiten“ findest du im Abschnitt „Bild“."
+      ]
+    },
+    "ja": {
+      "title": "画像エディター",
+      "text": [
+        "カードの端でサインが切れてしまうときは、同じ画像のきれいな部分で隠せるようになりました。編集はいつでも取り消せます。元のファイルは変わりません。",
+        "「画像」の「画像を編集」ボタンから使えます。"
+      ]
+    },
+    "es": {
+      "title": "Editor de imágenes",
+      "text": [
+        "Si el borde de la postal corta la firma, ahora puedes cubrirla con una zona limpia de la misma imagen. Cada retoque se puede deshacer y tu archivo no cambia.",
+        "El botón «Editar la imagen» está en la sección «Imagen»."
+      ]
+    },
+    "fr": {
+      "title": "Retouche d’image",
+      "text": [
+        "Si le bord de la carte coupe la signature, vous pouvez maintenant la couvrir avec une zone propre de la même image. Chaque retouche peut être annulée, et votre fichier ne change pas.",
+        "Le bouton «\u00a0Retoucher l’image\u00a0» est dans la section «\u00a0Image\u00a0»."
+      ]
+    }
+  },
+  {
+    "version": "26.11.0",
+    "date": "2026-11-16",
+    "uk": {
+      "title": "Кольори TIFF",
+      "text": [
+        "TIFF із колірним профілем (CMYK, Adobe RGB) тепер виглядає так само, як у Photoshop чи Procreate. Якщо ви експортували такі картини до 16 листопада, експортуйте їх ще раз."
+      ]
+    },
+    "en": {
+      "title": "TIFF colours",
+      "text": [
+        "A TIFF with a colour profile (CMYK, Adobe RGB) now looks the same as in Photoshop or Procreate. If you exported pictures like that before 16 November, export them again."
+      ]
+    },
+    "pl": {
+      "title": "Kolory TIFF",
+      "text": [
+        "TIFF z profilem kolorów (CMYK, Adobe RGB) wygląda teraz tak samo jak w Photoshopie czy Procreate. Takie obrazy wyeksportowane przed 16 listopada wyeksportuj jeszcze raz."
+      ]
+    },
+    "de": {
+      "title": "TIFF-Farben",
+      "text": [
+        "Ein TIFF mit Farbprofil (CMYK, Adobe RGB) sieht jetzt genauso aus wie in Photoshop oder Procreate. Hast du solche Bilder vor dem 16. November exportiert, exportiere sie noch einmal."
+      ]
+    },
+    "ja": {
+      "title": "TIFF の色",
+      "text": [
+        "カラープロファイル付きの TIFF（CMYK、Adobe RGB）が、Photoshop や Procreate と同じ色で表示されるようになりました。11月16日より前にそのような画像を書き出した場合は、もう一度書き出してください。"
+      ]
+    },
+    "es": {
+      "title": "Colores de los TIFF",
+      "text": [
+        "Un TIFF con perfil de color (CMYK, Adobe RGB) se ve ahora igual que en Photoshop o Procreate. Si exportaste imágenes así antes del 16 de noviembre, expórtalas otra vez."
+      ]
+    },
+    "fr": {
+      "title": "Couleurs des TIFF",
+      "text": [
+        "Un TIFF avec un profil de couleurs (CMJN, Adobe RGB) s’affiche maintenant comme dans Photoshop ou Procreate. Si vous avez exporté de telles images avant le 16 novembre, exportez-les à nouveau."
+      ]
+    }
+  },
+  {
+    "version": "26.10.0",
+    "date": "2026-10-24",
+    "uk": {
+      "title": "Перша версія",
+      "text": [
+        "Розмістіть картини на листівках 109 × 152 мм і експортуйте файли TIFF 300 dpi для друку: лицьовий бік і зворот. Усе працює в браузері, файли не залишають ваш комп’ютер."
+      ]
+    },
+    "en": {
+      "title": "First release",
+      "text": [
+        "Place your paintings on 109 × 152 mm postcards and export 300 dpi TIFF files for print, front and back. Everything runs in your browser, and nothing leaves your computer."
+      ]
+    },
+    "pl": {
+      "title": "Pierwsza wersja",
+      "text": [
+        "Umieść obrazy na pocztówkach 109 × 152 mm i eksportuj pliki TIFF 300 dpi do druku: awers i rewers. Wszystko działa w przeglądarce, a pliki nie opuszczają Twojego komputera."
+      ]
+    },
+    "de": {
+      "title": "Erste Version",
+      "text": [
+        "Platziere deine Bilder auf Postkarten von 109 × 152 mm und exportiere TIFF-Dateien mit 300 dpi für den Druck: Vorder- und Rückseite. Alles läuft im Browser, und nichts verlässt deinen Computer."
+      ]
+    },
+    "ja": {
+      "title": "最初のリリース",
+      "text": [
+        "109 × 152 mm のポストカードに画像を配置し、印刷用の 300 dpi TIFF を表面と裏面の両方で書き出せます。すべてブラウザーの中で動き、ファイルがパソコンの外に送られることはありません。"
+      ]
+    },
+    "es": {
+      "title": "Primera versión",
+      "text": [
+        "Coloca tus imágenes en postales de 109 × 152 mm y exporta archivos TIFF de 300 dpi para imprimir: anverso y reverso. Todo funciona en el navegador y nada sale de tu ordenador."
+      ]
+    },
+    "fr": {
+      "title": "Première version",
+      "text": [
+        "Placez vos images sur des cartes postales de 109 × 152 mm et exportez des fichiers TIFF à 300 dpi pour l’impression\u00a0: recto et verso. Tout fonctionne dans le navigateur, et rien ne quitte votre ordinateur."
+      ]
+    }
+  }
+]

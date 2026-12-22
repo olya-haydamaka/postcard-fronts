@@ -122,4 +122,7 @@ export const fr: Dict = {
   stepMoved: 'Pièce déplacée',
   stepCleared: 'Toutes les retouches retirées',
   stepTip: 'Afficher l’image à cette étape',
+  news: 'Nouveautés',
+  newsOk: 'J’ai compris',
+  newsClose: 'Fermer',
 };

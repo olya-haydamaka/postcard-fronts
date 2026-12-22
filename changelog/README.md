@@ -52,6 +52,19 @@ Optional. What a later change must know: deviations from the design prototype (`
 Optional. Follow-ups this change leaves.
 ```
 
+## Release notes
+
+An entry is for developers. A change that the people who use the tool will notice, or have to act on, also gets a note
+for them in `src/news/notes.json`, in the same commit, at the top of the list.
+
+- **Where it goes:** into the tool, under *What's new*. For everyone who has used the tool before, it opens by itself
+  until they close it. After the deploy, CI publishes the English text as a GitHub release (`v26.12.0`).
+- **Seldom.** Every note stops everyone once. Small fixes, wording, tests, CI and dependencies get none.
+- **What it holds:** the version and date of its entry, and in every language a title of two or three words and a few
+  plain sentences: what is possible now, or what to do. Call the buttons what the page calls them.
+- French puts a no-break space, written `\u00a0`, before `: ; ?` and inside `« »`.
+- `node scripts/release-notes.mjs --dry-run` shows the releases before anything is published.
+
 ## Rules
 
 - **Plain and short.** Readable in half a minute; details go under *Details*, not into *What changed*.

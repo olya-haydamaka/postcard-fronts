@@ -63,6 +63,7 @@
       <label class="btn" for="files" data-i18n="add">Add pictures</label>
       <input id="files" type="file" accept="image/jpeg,image/png,image/webp,image/tiff,.tif,.tiff" multiple hidden />
       <button id="expAll" class="pri" disabled>Export all</button>
+      <button id="newsLink" aria-haspopup="dialog" data-i18n="news">What's new</button>
       <!-- Options come from src/i18n (LANG_NAMES), the website's seven languages. -->
       <select id="lang" aria-label="Language"></select>
       <!-- The source code: the repository package.json names (tests/head.test.ts checks the two agree). -->
@@ -317,6 +318,15 @@
         </div>
       </div>
     </div>
+    <!-- What's new: src/ui/news.ts fills in the release notes (src/news/notes.json) and opens it. -->
+    <dialog id="news" aria-labelledby="newsTitle">
+      <div class="news-top">
+        <h2 id="newsTitle" data-i18n="news">What's new</h2>
+        <button id="newsClose" data-i18n-title="newsClose" data-i18n-label="newsClose">×</button>
+      </div>
+      <div id="newsList"></div>
+      <div class="news-foot"><button id="newsOk" class="pri" data-i18n="newsOk">Got it</button></div>
+    </dialog>
     <div id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

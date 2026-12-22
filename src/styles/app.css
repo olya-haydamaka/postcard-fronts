@@ -50,6 +50,15 @@ h2 {
   flex: 1;
   min-width: 200px;
 }
+/* Tighter in narrower windows, or the longest languages push the GitHub mark onto a line of its own. */
+@media (max-width: 1180px) {
+  header {
+    column-gap: 16px;
+  }
+  header .spec {
+    min-width: 184px;
+  }
+}
 
 /* The GitHub mark, last in the header: the colour of the controls beside it, terracotta like a link on hover. */
 #source {

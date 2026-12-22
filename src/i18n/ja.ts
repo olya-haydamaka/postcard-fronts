@@ -118,4 +118,7 @@ export const ja: Dict = {
   stepMoved: 'パッチを移動しました',
   stepCleared: '編集をすべて取り除きました',
   stepTip: 'この時点の画像を表示',
+  news: '更新情報',
+  newsOk: 'OK',
+  newsClose: '閉じる',
 };

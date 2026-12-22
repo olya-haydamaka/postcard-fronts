@@ -1,0 +1,106 @@
+/* «What's new»: the link in the header, and the window with the release notes (src/ui/news.ts). */
+
+/* A link among the header's buttons: they are the work, this is not. */
+#newsLink {
+  padding: 9px 0;
+  border: 0;
+  background: none;
+  color: var(--dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#newsLink:hover {
+  background: none;
+  color: var(--terra);
+}
+
+/* The window scrolls as a whole between its heading and its button, so the arrow keys scroll it from the button. */
+#news {
+  width: min(520px, 100vw - 32px);
+  max-width: none;
+  max-height: min(680px, 100dvh - 32px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--dark);
+  box-shadow: 0 2px 6px rgba(60, 40, 20, 0.16), 0 24px 60px rgba(60, 40, 20, 0.28);
+}
+#news::backdrop {
+  background: rgba(43, 36, 29, 0.45);
+}
+#news[open],
+#news[open]::backdrop {
+  animation: news-in 0.3s ease;
+}
+@keyframes news-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #news[open],
+  #news[open]::backdrop {
+    animation: none;
+  }
+}
+
+.news-top,
+.news-foot {
+  position: sticky;
+  background: var(--panel);
+}
+.news-top {
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 10px 14px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.news-foot {
+  bottom: 0;
+  padding: 14px 24px;
+  border-top: 1px solid var(--line);
+  text-align: right;
+}
+#newsClose {
+  padding: 4px 9px;
+  border: 0;
+  background: none;
+  color: var(--taupe);
+  font: 400 26px/1 var(--mono);
+}
+#newsClose:hover {
+  background: none;
+  color: var(--ink);
+}
+
+#newsList article {
+  padding: 18px 24px;
+}
+#newsList article + article {
+  border-top: 1px solid var(--line);
+}
+#newsList article > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+}
+#newsList h3 {
+  margin: 0;
+  font: 500 20px/1.2 var(--serif);
+  color: var(--ink);
+}
+#newsList time {
+  font-size: 11px;
+  color: var(--taupe);
+}
+#newsList p {
+  margin: 8px 0 0;
+  line-height: 1.6;
+  text-wrap: pretty;
+}

@@ -119,6 +119,9 @@ export const en = {
   stepMoved: 'Patch moved',
   stepCleared: 'All edits removed',
   stepTip: 'Show the picture at this step',
+  news: "What's new",
+  newsOk: 'Got it',
+  newsClose: 'Close',
 };
 
 /** Every language must define every key with the same shape. */

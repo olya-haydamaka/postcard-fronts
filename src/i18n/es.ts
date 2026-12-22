@@ -121,4 +121,7 @@ export const es: Dict = {
   stepMoved: 'Parche movido',
   stepCleared: 'Todos los retoques quitados',
   stepTip: 'Mostrar la imagen en este paso',
+  news: 'Novedades',
+  newsOk: 'Entendido',
+  newsClose: 'Cerrar',
 };
