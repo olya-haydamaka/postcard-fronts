@@ -95,6 +95,30 @@ export const en = {
   sampleSkip: 'The sample is not included in Export all. Drop your own picture to replace it.',
   noPicHint: 'Add pictures to place and export them.',
   listEmpty: 'Cards appear here after you add pictures',
+  edit: 'Edit picture',
+  editTip: 'Cover the signature with clean paint from the same picture. Your file stays as it is.',
+  undo: 'Undo',
+  redo: 'Redo',
+  done: 'Done',
+  sTool: 'Tool',
+  toolPatch: 'Patch',
+  toolBrush: 'Healing brush',
+  patchHow:
+    'Draw around clean paint, then drag that piece onto the signature. Drag it again to adjust it, or drag another copy from the dashed outline.',
+  brushHow:
+    'Paint over the signature, or what is left of it. The tool finds the clean paint by itself. If it looks wrong, undo it and use the patch.',
+  brushSize: 'Brush size',
+  noSource: 'No clean paint found for this stroke. Try a shorter one, or use the patch.',
+  editHint: 'Scroll to zoom · Space + drag to move around · Ctrl+Z / Ctrl+Shift+Z to undo / redo an edit · Esc clears the outline',
+  editReset: 'Remove all edits',
+  editLoading: 'Opening the picture at full size…',
+  sEdits: 'Picture edits',
+  undoTip: 'Undo the last edit (Ctrl+Z)',
+  redoTip: 'Bring back the edit undone last (Ctrl+Shift+Z)',
+  stepStart: 'No edits',
+  stepMoved: 'Patch moved',
+  stepCleared: 'All edits removed',
+  stepTip: 'Show the picture at this step',
 };
 
 /** Every language must define every key with the same shape. */

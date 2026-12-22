@@ -27,4 +27,13 @@ export function sizeCanvas(cv: HTMLCanvasElement, wMm: number, hMm: number, k: n
   return c;
 }
 
+/**
+ * The letter of a shortcut: the one typed, or on a layout without Latin letters the one at the key's place. Ctrl+Z on a
+ * Ukrainian layout reports «я», and on a German one Z and Y change places.
+ */
+export function keyLetter(e: Pick<KeyboardEvent, 'key' | 'code'>): string {
+  if (/^[a-z]$/i.test(e.key)) return e.key.toLowerCase();
+  return /^Key[A-Z]$/.test(e.code) ? e.code[3].toLowerCase() : '';
+}
+
 export const wait = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));

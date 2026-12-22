@@ -1,5 +1,6 @@
 import { outputPx, pxPerMm } from '../config/format';
 import { preset, type BackText } from '../config/preset';
+import type { Edit } from '../edit/edit';
 import { effectiveDpi, type Rect } from '../geometry/fit';
 import { t } from '../i18n';
 import { decodeFull, decodePreview, isImageFile, type Decoded } from '../io/decode';
@@ -24,6 +25,7 @@ import {
 } from '../state/store';
 import { holdSaves, saveSoon } from './autosave';
 import { byId, wait } from './dom';
+import { openEditor } from './editor';
 import { renderPanel } from './panel';
 import { renderList, renderThumb } from './slot-list';
 import { toast } from './toast';
@@ -43,9 +45,9 @@ function enqueue<T>(task: () => Promise<T>): Promise<T> {
   return run;
 }
 
-async function decode(file: File): Promise<Decoded | null> {
+async function decode(file: File, edits: readonly Edit[] = []): Promise<Decoded | null> {
   try {
-    return await decodePreview(file);
+    return await decodePreview(file, edits);
   } catch (err) {
     console.error(err);
     return null;
@@ -156,6 +158,26 @@ export function removeCurrent(): void {
 }
 
 /**
+ * The picture editor (src/ui/editor.ts) on the current card. In the queue with the pictures: one still being read comes
+ * first, and none can replace the card's picture while it is edited.
+ */
+export async function editCurrent(): Promise<void> {
+  const sl = S.cur;
+  if (!sl || busy.editing) return;
+  busy.editing = true;
+  try {
+    await enqueue(async () => {
+      if (S.slots.includes(sl)) await openEditor(sl);
+    });
+  } finally {
+    busy.editing = false;
+  }
+  // The thumbnail and the stage show what changed; the keyboard goes on where it left.
+  if (S.slots.includes(sl)) update(sl);
+  byId('edit').focus();
+}
+
+/**
  * The cards kept in this browser from last time (src/state/saved.ts), back in their order with their titles and
  * placements; the card that was selected is selected again. Runs first in the queue, so files added meanwhile wait.
  * `progress` hears how many of the stored cards are done.
@@ -178,10 +200,12 @@ export function restoreWork(progress?: (done: number, total: number) => void): P
         const card = parseSavedCard(record);
         if (!card) continue;
         const pic = file instanceof File ? file : new File([file], card.name, { type: file.type });
-        const d = await decode(pic);
+        let d = await decode(pic, card.edits);
         if (!d) {
           lost.push(card.name);
-          continue;
+          // The edits could not be applied (no room for a picture that size, say): the card stays, and so do they.
+          if (card.edits.length) d = await decode(pic);
+          if (!d) continue;
         }
         const sl = restoreSlot(card, pic, d.bitmap);
         restored++;
@@ -219,6 +243,7 @@ interface ExportJob {
   title: string;
   back: BackText;
   file: File;
+  edits: readonly Edit[];
   iw: number;
   ih: number;
   rect: Rect;
@@ -229,6 +254,7 @@ const snapshot = (sl: Slot): ExportJob => ({
   title: sl.t,
   back: { ...S.back },
   file: sl.file,
+  edits: sl.edits,
   iw: sl.iw,
   ih: sl.ih,
   rect: rectOf(sl),
@@ -248,9 +274,12 @@ function toTiff(c: CanvasRenderingContext2D): Blob {
   return new Blob([encodeTiffRgb(px, OUT.w, OUT.h, f.dpi)], { type: 'image/tiff' });
 }
 
-/** Re-reads the original file at full resolution. Throws if it can't be read or changed on disk since loading. */
+/**
+ * Re-reads the original file at full resolution, with the card's edits. Throws if it can't be read or changed on disk
+ * since loading, and if the edits can't be applied: a signature covered on screen never comes back in print.
+ */
 async function frontTiff(job: ExportJob): Promise<Blob> {
-  const d = await decodeFull(job.file);
+  const d = await decodeFull(job.file, job.edits);
   try {
     if (d.iw !== job.iw || d.ih !== job.ih) throw new Error(`${job.file.name} changed since it was added`);
     const c = outputCanvas();

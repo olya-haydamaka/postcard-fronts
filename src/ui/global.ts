@@ -1,6 +1,6 @@
 import { toManual } from '../geometry/fit';
 import { LANG_NAMES, setLang } from '../i18n';
-import { curIndex, layout, S, type Slot } from '../state/store';
+import { busy, curIndex, layout, S, type Slot } from '../state/store';
 import { hasUnsaved, saveNow } from './autosave';
 import { byId } from './dom';
 import { renderStage } from './stage';
@@ -28,9 +28,11 @@ export function bindGlobal(h: GlobalHandlers): void {
     h.applyLang();
   });
 
+  // Refused either way, or the browser would open the file instead of the page. The picture editor takes none.
   addEventListener('dragover', (e) => {
     e.preventDefault();
-    document.body.classList.add('dragging');
+    if (!busy.editing) document.body.classList.add('dragging');
+    else if (e.dataTransfer) e.dataTransfer.dropEffect = 'none';
   });
   addEventListener('dragleave', (e) => {
     if (!e.relatedTarget) document.body.classList.remove('dragging');
@@ -38,12 +40,12 @@ export function bindGlobal(h: GlobalHandlers): void {
   addEventListener('drop', (e) => {
     e.preventDefault();
     document.body.classList.remove('dragging');
-    if (e.dataTransfer?.files) h.addFiles(e.dataTransfer.files);
+    if (e.dataTransfer?.files && !busy.editing) h.addFiles(e.dataTransfer.files);
   });
 
   addEventListener('keydown', (e) => {
     const tag = (e.target as HTMLElement | null)?.tagName;
-    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || busy.editing) return;
     // Leave browser shortcuts (Ctrl/Cmd + −/+ zoom and the like) to the browser.
     if (e.ctrlKey || e.metaKey) return;
     if (e.key === 'PageDown') {

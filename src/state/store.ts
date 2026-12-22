@@ -1,4 +1,5 @@
 import { preset, type BackText } from '../config/preset';
+import { parseEdits, type Edit } from '../edit/edit';
 import {
   effectiveDpi,
   placedRect,
@@ -23,7 +24,9 @@ export interface Slot extends Placement {
   t0: string;
   /** The picked file; export re-reads it at full resolution. */
   file: File;
-  /** Downscaled bitmap for the stage and the thumbnail. */
+  /** Repairs made in the picture editor, in the order they were made. The file itself never changes. */
+  edits: readonly Edit[];
+  /** Downscaled bitmap for the stage and the thumbnail, edits included. */
   preview: ImageBitmap;
   name: string;
   /** Original pixel size (dpi is computed from it, not from the preview). */
@@ -53,6 +56,7 @@ export const savedCard = (sl: Slot): SavedCard => ({
   bw: sl.bw,
   bh: sl.bh,
   sample: sl.sample,
+  edits: sl.edits,
 });
 
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
@@ -65,8 +69,8 @@ export function parseSavedCard(v: unknown): SavedCard | null {
   if (!nums.every(isNum) || !(r.num === null || isNum(r.num))) return null;
   if (typeof r.t !== 'string' || typeof r.t0 !== 'string' || typeof r.name !== 'string') return null;
   if (r.mode !== 'auto' && r.mode !== 'manual') return null;
-  // Cards stored before the sample existed have no flag: they are the user's own pictures.
-  return { ...(r as SavedCard), sample: r.sample === true };
+  // Cards stored before the sample existed have no flag: they are the user's own pictures. Older ones have no edits.
+  return { ...(r as SavedCard), sample: r.sample === true, edits: parseEdits(r.edits) };
 }
 
 export interface Overlays {
@@ -179,8 +183,11 @@ export function saveSettings(): void {
   writeStored(SETTINGS_STORAGE_KEY, v);
 }
 
-/** True while an export runs; the panel then leaves the export buttons alone. */
-export const busy = { exporting: false };
+/**
+ * `exporting`: an export runs, and the panel leaves the export buttons alone. `editing`: the picture editor is open, and
+ * the page under it ignores keys and dropped files.
+ */
+export const busy = { exporting: false, editing: false };
 
 export const curIndex = (): number => (S.cur ? S.slots.indexOf(S.cur) : -1);
 
@@ -241,6 +248,7 @@ export function addPicture(
     bh: 0,
     saved: false,
     sample: false,
+    edits: [],
   };
   S.slots.push(slot);
   S.slots.sort(listOrder);
@@ -256,11 +264,17 @@ export function restoreSlot(card: SavedCard, file: File, preview: ImageBitmap): 
   return slot;
 }
 
-/** A new picture for an existing card: number and title stay, the placement starts over in auto. */
+/** A new picture for an existing card: number and title stay, the placement starts over in auto, the edits go. */
 export function setPicture(sl: Slot, file: File, preview: ImageBitmap, iw: number, ih: number): void {
-  if (sl.preview !== preview) sl.preview.close();
-  Object.assign(sl, { file, preview, name: file.name, iw, ih, saved: false, sample: false });
+  setPreview(sl, preview);
+  Object.assign(sl, { file, name: file.name, iw, ih, saved: false, sample: false, edits: [] });
   resetToAuto(sl);
+}
+
+/** The same picture drawn anew, after its edits changed. */
+export function setPreview(sl: Slot, preview: ImageBitmap): void {
+  if (sl.preview !== preview) sl.preview.close();
+  sl.preview = preview;
 }
 
 /** Takes a card off the list. When it was the current one, the next card (or the previous, at the end) follows. */

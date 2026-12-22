@@ -95,14 +95,14 @@
               </div>
             </div>
           </div>
-          <div id="zoom" role="group" data-i18n-label="zoom">
+          <div id="zoom" class="zoom" role="group" data-i18n-label="zoom">
             <button id="zOut" data-i18n-title="zoomOut" data-i18n-label="zoomOut">−</button>
             <output id="zVal" data-i18n-title="zoomTip">100%</output>
             <button id="zIn" data-i18n-title="zoomIn" data-i18n-label="zoomIn">+</button>
             <button id="zFit" data-i18n="zoomFit" data-i18n-title="zoomFitTip">Fit</button>
           </div>
         </div>
-        <div id="hint" data-i18n="hint"></div>
+        <div id="hint" class="hint" data-i18n="hint"></div>
         <!-- With no cards, the empty card: its words and the sample button sit on it. While files are dragged over the
              window, the words alone, over the stage. -->
         <div id="drop">
@@ -132,6 +132,7 @@
           <div class="body">
             <div class="fname" id="pName">—</div>
             <div class="muted" id="pPx"></div>
+            <button id="edit" data-i18n="edit" data-i18n-title="editTip">Edit picture</button>
             <div class="btns">
               <label class="btn btn--grow" id="replaceBtn" for="one" data-i18n="replace">Replace</label>
               <input id="one" type="file" accept="image/jpeg,image/png,image/webp,image/tiff,.tif,.tiff" hidden />
@@ -237,6 +238,85 @@
         </details>
       </aside>
     </main>
+    <!-- The picture editor (src/ui/editor.ts): a second screen over the page, for the current card's picture. -->
+    <div id="editor" role="dialog" aria-modal="true" aria-labelledby="edTitle" tabindex="-1" hidden>
+      <div class="bar">
+        <h2 id="edTitle" data-i18n="edit">Edit picture</h2>
+        <span class="spec" id="edName"></span>
+        <button id="edDone" class="pri" data-i18n="done">Done</button>
+      </div>
+      <div class="ed-main">
+        <div class="ed-stage">
+          <!-- Two canvases of the view's size: the picture, and over it the outlines and the brush. -->
+          <div id="edView">
+            <canvas id="edPic"></canvas>
+            <canvas id="edMarks"></canvas>
+            <p id="edLoading" role="status" data-i18n="editLoading"></p>
+          </div>
+          <!-- The zoom controls sit under the picture, not over its corner as on the stage: the signature is there. -->
+          <div class="ed-foot">
+            <div class="hint" data-i18n="editHint"></div>
+            <div class="zoom" role="group" data-i18n-label="zoom">
+              <button id="edOut" data-i18n-title="zoomOut" data-i18n-label="zoomOut">−</button>
+              <output id="edZoom">100%</output>
+              <button id="edIn" data-i18n-title="zoomIn" data-i18n-label="zoomIn">+</button>
+              <button id="edFit" data-i18n="zoomFit">Fit</button>
+            </div>
+          </div>
+        </div>
+        <div class="ed-tools">
+          <div class="sec">
+            <div class="body">
+              <h3 data-i18n="sTool">Tool</h3>
+              <div class="seg seg--stack">
+                <button id="toolPatch" data-i18n="toolPatch">Patch</button>
+                <button id="toolBrush" data-i18n="toolBrush">Healing brush</button>
+              </div>
+              <div class="muted" id="toolHow"></div>
+              <div class="field" id="brushRow" hidden>
+                <div class="row">
+                  <label data-i18n="brushSize" for="brushSize">Brush size</label><span id="brushV"></span>
+                </div>
+                <input type="range" id="brushSize" min="0" max="100" step="1" />
+              </div>
+            </div>
+          </div>
+          <!-- Undo and Redo stand with the list of what they change. Next to Done, the word for Undo reads as Cancel in
+               some languages. -->
+          <div class="sec ed-edits">
+            <div class="body">
+              <h3 id="edStepsTitle" data-i18n="sEdits">Picture edits</h3>
+              <div class="btns">
+                <button id="edUndo" data-i18n-title="undoTip">
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      d="M6 2.5 2.5 6 6 9.5M2.5 6H10a3.75 3.75 0 0 1 0 7.5H6"
+                    />
+                  </svg>
+                  <span data-i18n="undo">Undo</span>
+                </button>
+                <button id="edRedo" data-i18n-title="redoTip">
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      d="M10 2.5 13.5 6 10 9.5M13.5 6H6a3.75 3.75 0 0 0 0 7.5h4"
+                    />
+                  </svg>
+                  <span data-i18n="redo">Redo</span>
+                </button>
+              </div>
+              <ol id="edSteps" role="list" aria-labelledby="edStepsTitle"></ol>
+              <button id="edReset" data-i18n="editReset">Remove all edits</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     <div id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

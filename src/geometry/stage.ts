@@ -34,9 +34,9 @@ const ZOOM_STEPS = [0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4];
 export const clampZoom = (z: number): number => Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, z));
 
 /** The zoom buttons' next step in or out, from wherever the wheel left the zoom. */
-export function stepZoom(z: number, dir: 1 | -1): number {
-  if (dir > 0) return ZOOM_STEPS.find((s) => s > z * 1.001) ?? ZOOM_MAX;
-  return [...ZOOM_STEPS].reverse().find((s) => s < z / 1.001) ?? ZOOM_MIN;
+export function stepZoom(z: number, dir: 1 | -1, steps: readonly number[] = ZOOM_STEPS): number {
+  if (dir > 0) return steps.find((s) => s > z * 1.001) ?? steps[steps.length - 1];
+  return [...steps].reverse().find((s) => s < z / 1.001) ?? steps[0];
 }
 
 /** Wheel zoom: a mouse wheel's notch (100 px) zooms by about 16 %; a trackpad's small deltas zoom smoothly. */

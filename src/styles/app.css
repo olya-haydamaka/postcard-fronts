@@ -25,9 +25,10 @@ body {
   grid-template-rows: auto minmax(0, 1fr);
 }
 
-/* Header */
+/* Header, and the picture editor's bar */
 
-header {
+header,
+.bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -37,7 +38,8 @@ header {
   background: var(--panel);
 }
 
-h1 {
+h1,
+h2 {
   margin: 0;
   font: 500 24px/1 var(--serif);
   color: var(--ink);
@@ -342,7 +344,7 @@ main {
 #front.drag {
   cursor: grabbing;
 }
-#hint {
+.hint {
   padding: 0 24px 16px;
   font-size: 10.5px;
   color: var(--taupe);
@@ -351,7 +353,7 @@ main {
 
 /* Zoom controls, in the view's bottom right corner */
 
-#zoom {
+.zoom {
   position: absolute;
   right: 18px;
   bottom: 18px;
@@ -359,13 +361,13 @@ main {
   display: flex;
   box-shadow: 0 1px 2px rgba(60, 40, 20, 0.12);
 }
-#zoom button {
+.zoom button {
   padding: 6px 10px;
 }
-#zoom > * + * {
+.zoom > * + * {
   border-left: 0;
 }
-#zoom output {
+.zoom output {
   min-width: 52px;
   padding: 6px 4px;
   border: 1px solid var(--dark);

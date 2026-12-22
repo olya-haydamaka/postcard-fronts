@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { HAYDAMAKA } from '../src/config/preset';
+import type { Edit } from '../src/edit/edit';
 import {
   addPicture,
   parseSavedCard,
@@ -33,6 +34,7 @@ const TITLES = [
 const bitmap = () => ({ close: vi.fn() }) as unknown as ImageBitmap;
 const add = (name: string) => addPicture(new File([''], name), bitmap(), 1500, 2000);
 const titles = () => S.slots.map((s) => s.t);
+const EDIT: Edit = { kind: 'patch', path: [9, 9, 80, 9, 80, 60], r: 0, pieces: [{ x: 8, y: 8, w: 73, h: 53, dx: -90, dy: 4 }] };
 
 beforeEach(() => {
   S.slots = [];
@@ -115,8 +117,30 @@ describe('the work kept in the browser', () => {
       bw: 89,
       bh: 118.7,
       sample: false,
+      edits: [],
     });
     expect(parseSavedCard(structuredClone(rec))).toEqual(rec);
+  });
+
+  it('the edits are stored with the card; one stored before the editor existed has none', () => {
+    const { slot } = add('01 A.jpg');
+    slot.edits = [EDIT];
+    const rec = structuredClone(savedCard(slot));
+    expect(rec.edits).toEqual([EDIT]);
+    expect(parseSavedCard(rec)).toEqual(rec);
+    const older: Partial<ReturnType<typeof savedCard>> = structuredClone(rec);
+    delete older.edits;
+    expect(parseSavedCard(older)).toEqual({ ...rec, edits: [] });
+  });
+
+  it('a new picture starts without edits: they belong to the old one', () => {
+    const { slot } = add('01 A.jpg');
+    slot.edits = [EDIT];
+    setPicture(slot, new File([''], 'B.jpg'), bitmap(), 1500, 2000);
+    expect(slot.edits).toEqual([]);
+    slot.edits = [EDIT];
+    expect(add('01 A.jpg').replaced).toBe(true);
+    expect(slot.edits).toEqual([]);
   });
 
   it('the sample keeps its flag through storage; a card stored before the flag existed is a real picture', () => {

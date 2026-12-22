@@ -1,3 +1,5 @@
+import type { Edit } from '../edit/edit';
+import { applyEdits } from '../edit/render';
 import type { DecodeRequest, DecodeResponse } from './decode.worker';
 import { downscale } from './downscale';
 
@@ -50,20 +52,20 @@ async function decodeTiff(file: File, maxSide: number | null): Promise<Decoded> 
   });
 }
 
-/** For a slot: a downscaled preview plus the original size. */
-export async function decodePreview(file: File): Promise<Decoded> {
-  if (isTiffFile(file)) return decodeTiff(file, PREVIEW_MAX_SIDE);
-  const full = await createImageBitmap(file);
-  const { width: iw, height: ih } = full;
+/** For a slot: a downscaled preview plus the original size. Edits are applied at full size first, as in the export. */
+export async function decodePreview(file: File, edits: readonly Edit[] = []): Promise<Decoded> {
+  if (isTiffFile(file) && !edits.length) return decodeTiff(file, PREVIEW_MAX_SIDE);
+  const { bitmap: full, iw, ih } = await decodeFull(file, edits);
   return { bitmap: await downscale(full, PREVIEW_MAX_SIDE), iw, ih };
 }
 
 /**
  * For export: the file at full resolution, decoded the same way as the prototype did, except that a TIFF's colour
- * profile is applied (`tiff-pixels.ts`). Throws if unreadable.
+ * profile is applied (`tiff-pixels.ts`), then the card's edits. Without edits the decoded file is what comes back.
+ * Throws if the file is unreadable or the edits can't be applied.
  */
-export async function decodeFull(file: File): Promise<Decoded> {
-  if (isTiffFile(file)) return decodeTiff(file, null);
-  const bitmap = await createImageBitmap(file);
-  return { bitmap, iw: bitmap.width, ih: bitmap.height };
+export async function decodeFull(file: File, edits: readonly Edit[] = []): Promise<Decoded> {
+  const original = isTiffFile(file) ? (await decodeTiff(file, null)).bitmap : await createImageBitmap(file);
+  const { width: iw, height: ih } = original;
+  return { bitmap: edits.length ? await applyEdits(original, edits) : original, iw, ih };
 }

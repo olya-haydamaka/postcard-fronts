@@ -1,14 +1,15 @@
-import { readFile } from 'node:fs/promises';
-import { expect, test, type Download, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { LANG_NAMES, LANGS } from '../src/i18n';
 import { pressProfile, pressSrgb, RGB_PROFILES } from '../tests/icc-fixture';
 import { writeTiff } from '../tests/tiff-fixture';
 import {
   addGeneratedImages,
+  bytes,
   decodeDownload,
   expectColor,
   nextDownloads,
   pixel,
+  saved,
   savedNames,
   tiffFixture,
   toast,
@@ -49,10 +50,6 @@ test.beforeEach(async ({ page, browserName }) => {
 test.afterEach(() => {
   expect(errors, 'console errors (CSP violations included)').toEqual([]);
 });
-
-/** Waits until the work is in the browser's storage (src/ui/autosave.ts). */
-const saved = (page: Page) => expect(page.locator('body')).toHaveAttribute('data-saved', 'yes');
-const bytes = async (d: Download) => readFile(await d.path());
 
 /** A pixel of the stage's front canvas, at a point given in CSS px from the card's top left. */
 const stagePixel = (page: Page, x: number, y: number) =>

@@ -9,6 +9,7 @@ import {
   addSample,
   clearList,
   dropOnSlot,
+  editCurrent,
   exportAll,
   exportCurrent,
   removeCurrent,
@@ -16,6 +17,7 @@ import {
   restoreWork,
 } from './ui/actions';
 import { byId } from './ui/dom';
+import { bindEditor } from './ui/editor';
 import { bindGlobal } from './ui/global';
 import { bindPanel, renderPanel } from './ui/panel';
 import { bindSections } from './ui/sections';
@@ -56,10 +58,12 @@ function boot(): void {
     update,
     refreshAll,
     renderStage,
+    edit: () => void editCurrent(),
     replace: (file) => void replaceCurrent(file),
     remove: removeCurrent,
     exportOne: () => void exportCurrent(),
   });
+  bindEditor();
   bindGlobal({
     addFiles: (files) => void addFiles(files),
     exportAll: () => void exportAll(),

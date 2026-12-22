@@ -2,7 +2,8 @@
 
 A browser-only tool for preparing postcards for a print studio. Drop in your paintings; each one is placed on a
 109 × 152 mm card (auto-fit, with manual adjustment), checked for bleed, trim and resolution, and exported as
-print-ready 300 dpi TIFF files for the front and the back.
+print-ready 300 dpi TIFF files for the front and the back. A signature that the crop would cut in half can be covered
+with paint from the same picture.
 
 **Nothing leaves your computer.** There is no backend, no account and no upload: pictures are decoded and exported
 inside the browser tab. The page loads no third-party resources (fonts are self-hosted) and ships with a strict
@@ -42,12 +43,24 @@ own under **Back**.
    − / + / Fit in the stage's bottom right corner, 50–400 %. Once zoomed in, drag beside the card to move around.
    The guide lines keep their colours; where a picture would hide one, it gets a light or dark edge underneath,
    chosen from the picture's own colours.
-4. Watch **Resolution**: 300 dpi or more is good for print; 200–299 may look soft; below 200 looks blurry.
-5. **Export this card** or **Export all**. The back (name, «title», website) is exported alongside unless you turn
+4. **Edit picture** covers what should not be printed, such as a signature that the crop cuts in half, with clean paint
+   from the same picture. It opens a second screen with the picture at full resolution, and two tools:
+   - **Patch:** draw around clean paint, then drag that piece onto the signature. Its colours adapt to the new place.
+     Drag it again to adjust it, or drag another copy from the dashed outline to cover something longer.
+   - **Healing brush:** paint over the signature, or what is left of it. The tool finds the clean paint by itself.
+
+   Scroll to zoom in and hold Space to move around, or use two fingers on a touch screen. **Picture edits**, on the
+   right, lists what you did, step by step. Point at a step to see its place on the picture, and click it to go back to
+   it. The steps after it stay in the list, crossed out, until your next edit. **Undo** and **Redo** (Ctrl+Z,
+   Ctrl+Shift+Z) go one step at a time, also back over the edits from before a reload. **Remove all edits** starts over.
+   Your file stays as it is: the card keeps the list of edits, and the export draws them on the original at full size.
+   A new picture on the card starts without edits.
+5. Watch **Resolution**: 300 dpi or more is good for print; 200–299 may look soft; below 200 looks blurry.
+6. **Export this card** or **Export all**. The back (name, «title», website) is exported alongside unless you turn
    it off. Titles can be edited per card; edits rename the files. The name and website are the same on every back:
    set them under **Back**. The browser remembers them, and an empty field is left off the card.
 
-**Your work is kept in this browser.** The pictures (the original files, byte for byte), titles, placements and
+**Your work is kept in this browser.** The pictures (the original files, byte for byte), edits, titles, placements and
 settings come back after a reload or the next day, with the card you were on selected. **Clear list**, under the
 cards, asks first and then removes every card and what the browser kept of them; the settings stay. A private window
 forgets everything when it closes. While the work comes back, a splash screen shows the progress.
@@ -68,6 +81,11 @@ start open. The browser remembers the language and which sections you open or cl
 - The on-screen preview uses a copy capped at 2400 px, so it looks softer than the export above roughly 1.2× scale.
   Export always re-reads the original file at full resolution. If the file changed on disk after you added it, that
   card is skipped with a message; add it again.
+- The healing brush copies paint that is somewhere else in the picture; it does not invent any. If its choice looks
+  wrong, undo it and use the patch. A thin light strip between the canvas and a dark background may lose a bit where a
+  stroke crosses it.
+- An edited picture has to fit on one canvas of the browser at full size. If it doesn't, its card is not exported and
+  the tool says so, rather than printing the signature.
 - Export all saves files one by one; the browser may ask once to allow multiple downloads.
 - The kept pictures take the browser's storage (IndexedDB) as well as the disk space they already use. If the
   browser has no more room, the tool says so and keeps working, and warns before a reload would lose a picture.
@@ -101,14 +119,14 @@ npm run build        # dist/
 ```
 
 - **Unit tests** (Vitest) pin the geometry, snapping, titles and numbers from file names, the card list's order,
-  export file names, the TIFF encoder, the colour profiles of TIFF input (against LittleCMS's numbers) and every UI
-  string. Several compare against the design prototype in [`docs/prototype/`](docs/prototype/) directly: the TIFF
-  encoder must stay byte-identical to the prototype's, and the translations must match its copy, apart from the
-  deliberate changes listed in the test.
+  export file names, the TIFF encoder, the colour profiles of TIFF input (against LittleCMS's numbers), the picture
+  editor's blend and search, and every UI string. Several compare against the design prototype in
+  [`docs/prototype/`](docs/prototype/) directly: the TIFF encoder must stay byte-identical to the prototype's, and
+  the translations must match its copy, apart from the deliberate changes listed in the test.
 - **End-to-end tests** (Playwright) run against the built site with its real headers, so a CSP violation fails
   them. `E2E_BASE_URL=http://127.0.0.1:5173 npx playwright test --project=chromium` runs them against the dev server.
-- **Stress test:** `STRESS=1 npm run e2e` loads and exports fifteen ~40 MP pictures and reports the longest
-  main-thread tasks (opt-in; slow and memory-hungry).
+- **Stress test:** `STRESS=1 npm run e2e` loads and exports fifteen ~40 MP pictures, edits another one, and reports the
+  longest main-thread tasks (opt-in; slow and memory-hungry).
 - **Changelog:** every commit adds an entry to [`changelog/`](changelog/README.md), `NNN-YYYY-MM-DD-slug.md`, saying
   what changed and why, and bumps the version in `package.json`.
 
@@ -117,13 +135,15 @@ npm run build        # dist/
 ```
 src/color/       a TIFF's ICC profile → sRGB: CMYK tables, RGB colourants and curves (pure, unit-tested)
 src/config/      card format (mm, dpi, bleed) and the preset: the back's starting name and website
-src/geometry/    auto-fit, manual placement, snapping, stage scale (pure, unit-tested)
+src/edit/        the picture editor's edits: shapes, the blend, the brush's search for clean paint, undo (pure,
+                 unit-tested); render.ts draws them on a canvas
+src/geometry/    auto-fit, manual placement, snapping, stage scale, the editor's view (pure, unit-tested)
 src/render/      front, cropped-preview ghost, overlays (and their casings), back (option G), the drawn sample
 src/io/          decoding (TIFF in a worker), title + number from file names, TIFF encoder, download
 src/i18n/        en.ts (the typed source) + uk, pl, de, ja, es, fr; the compiler enforces key parity
 src/state/       the cards and settings; saved.ts keeps the work in IndexedDB
-src/ui/          card list, stage and its zoom, panel and its folding sections, actions (load/restore/export),
-                 autosave, global bindings
+src/ui/          card list, stage and its zoom, panel and its folding sections, the picture editor, actions
+                 (load/restore/edit/export), autosave, global bindings
 docs/spec.md     the design specification this implements (placeholder titles), docs/prototype/ its prototypes
 changelog/       one entry per commit: what changed and why
 ```

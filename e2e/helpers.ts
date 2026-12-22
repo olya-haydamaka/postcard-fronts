@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { deflateSync } from 'node:zlib';
 import { expect, type Download, type Page } from '@playwright/test';
 import UTIF from 'utif';
+import type { Box } from '../src/edit/mask';
 import { encodeTiffRgb } from '../src/io/tiff-encode';
 import { lzw } from '../tests/tiff-fixture';
 
@@ -30,6 +31,8 @@ export interface ImageSpec {
   /** CSS colour of the flat fill. */
   color: string;
   type?: 'image/jpeg' | 'image/png';
+  /** Where to sign it: four dark upright strokes. */
+  signature?: Box;
 }
 
 /**
@@ -50,6 +53,11 @@ export async function addGeneratedImages(page: Page, specs: ImageSpec[]): Promis
       // A darker band across the top fifth, so placement is visible.
       c.fillStyle = 'rgba(0,0,0,.35)';
       c.fillRect(0, 0, s.w, Math.round(s.h / 5));
+      if (s.signature) {
+        const { x, y, w, h } = s.signature;
+        c.fillStyle = '#231928';
+        for (let i = 0; i < 4; i++) c.fillRect(x + (i * w * 2) / 7, y, w / 7, h);
+      }
       const type = s.type ?? 'image/jpeg';
       const blob = await new Promise<Blob>((resolve, reject) =>
         canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), type, 0.92),
@@ -63,6 +71,11 @@ export async function addGeneratedImages(page: Page, specs: ImageSpec[]): Promis
 }
 
 export const toast = (page: Page) => page.locator('#toast');
+
+/** Waits until the work is in the browser's storage (src/ui/autosave.ts). */
+export const saved = (page: Page) => expect(page.locator('body')).toHaveAttribute('data-saved', 'yes');
+
+export const bytes = async (d: Download): Promise<Buffer> => readFile(await d.path());
 
 /**
  * The names a download may be saved under. WebKit's Linux build (the one CI runs) saves the page's `download` name

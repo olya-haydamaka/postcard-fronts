@@ -33,7 +33,7 @@ export function renderPanel(): void {
   input('one').disabled = !sl;
   byId('replaceBtn').classList.toggle('off', !sl);
 
-  for (const id of ['mAuto', 'mMan', 'center', 'reset', 'rm']) button(id).disabled = !sl;
+  for (const id of ['mAuto', 'mMan', 'center', 'reset', 'rm', 'edit']) button(id).disabled = !sl;
   for (const id of ['sc', 'dx', 'dy']) input(id).disabled = !sl;
   if (!busy.exporting) button('expOne').disabled = !sl;
   const mode = sl?.mode ?? 'auto';
@@ -99,6 +99,7 @@ export interface PanelHandlers {
   /** Re-render every thumbnail, the stage and the panel (after a card-wide setting changed). */
   refreshAll(): void;
   renderStage(): void;
+  edit(): void;
   replace(file: File): void;
   remove(): void;
   exportOne(): void;
@@ -144,6 +145,7 @@ export function bindPanel(h: PanelHandlers): void {
     sl.dy = 0;
     h.update(sl);
   });
+  button('edit').addEventListener('click', () => h.edit());
   button('rm').addEventListener('click', () => h.remove());
   input('one').addEventListener('change', (e) => {
     const el = e.target as HTMLInputElement;
